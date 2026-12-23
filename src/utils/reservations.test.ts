@@ -33,7 +33,7 @@ test('VENUE_ZONES covers Bar Side, Garden, Poolside, Stage & Dance, and Open Hea
   const imagePaths = new Set(VENUE_ZONES.map((z) => z.image));
   assert.equal(imagePaths.size, 5, 'Each dining area should have its own location photograph');
   for (const zone of VENUE_ZONES) {
-    assert.match(zone.image, /^\/src\/assets\/images\/venue_/);
+    assert.match(zone.image, /^\.?\/src\/assets\/images\/venue_/);
     assert.ok(FLOOR_TABLES.some((t) => t.zone === zone.id));
   }
 });

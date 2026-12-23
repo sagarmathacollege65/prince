@@ -129,7 +129,7 @@ export const VENUE_ZONES: VenueZoneMeta[] = [
     ambience: 'Lively bar-side seating beneath hammered brass lanterns with courtyard views.',
     vibeTag: 'Craft Cocktails & Social',
     basePriceFrom: 1000,
-    image: '/src/assets/images/venue_bar_side_1797561377335.jpg',
+    image: './src/assets/images/venue_bar_side_1797561377335.jpg',
     imageAlt:
       'Bar Side Lounge at Saffron & Hearth featuring a honed limestone cocktail bar, brass pendant lanterns, limestone archways, and evening courtyard view',
   },
@@ -142,7 +142,7 @@ export const VENUE_ZONES: VenueZoneMeta[] = [
     ambience: 'Open-air stone terrace framed by fragrant rosemary beds, olive trees, and warm twilight string lights.',
     vibeTag: 'Open-Air Botanical',
     basePriceFrom: 1800,
-    image: '/src/assets/images/venue_garden_terrace_1797561379848.jpg',
+    image: './src/assets/images/venue_garden_terrace_1797561379848.jpg',
     imageAlt:
       'Herb Garden Terrace at Saffron & Hearth with candlelit oak dining tables under a charred walnut pergola, olive trees, and limestone arches in the background',
   },
@@ -155,7 +155,7 @@ export const VENUE_ZONES: VenueZoneMeta[] = [
     ambience: 'Serene water’s-edge tables beside our illuminated limestone pool reflecting the warm brass lanterns.',
     vibeTag: 'Water’s-Edge Calm',
     basePriceFrom: 2500,
-    image: '/src/assets/images/venue_poolside_deck_1797561380047.jpg',
+    image: './src/assets/images/venue_poolside_deck_1797561380047.jpg',
     imageAlt:
       'Poolside Dining Deck at Saffron & Hearth with candlelit oak tables lined along a turquoise-amber courtyard swimming pool surrounded by limestone arches',
   },
@@ -168,7 +168,7 @@ export const VENUE_ZONES: VenueZoneMeta[] = [
     ambience: 'Cabaret tables encircling our warm acoustic music stage and polished wood dance floor.',
     vibeTag: 'Live Acoustic & Dance',
     basePriceFrom: 2600,
-    image: '/src/assets/images/venue_stage_lounge_1797561381634.jpg',
+    image: './src/assets/images/venue_stage_lounge_1797561381634.jpg',
     imageAlt:
       'Acoustic Stage and Small Dance Lounge at Saffron & Hearth with a glowing arched walnut stage, acoustic guitar, polished wood dance floor, and candlelit tables',
   },
@@ -181,7 +181,7 @@ export const VENUE_ZONES: VenueZoneMeta[] = [
     ambience: 'Front-row dining beside the crackling oak-fired oven and chefs finishing dishes live.',
     vibeTag: 'Chef’s Fire Theater',
     basePriceFrom: 2200,
-    image: '/src/assets/images/venue_hearth_counter_1797561382862.jpg',
+    image: './src/assets/images/venue_hearth_counter_1797561382862.jpg',
     imageAlt:
       'Open Wood-Fired Hearth Counter at Saffron & Hearth with a brick wood-fired oven under limestone arches, chef plating live, and intimate oak tables',
   },

@@ -96,18 +96,18 @@ export const DEFAULT_PROMO_CODES: AdminPromoCode[] = [
 ];
 
 export const VERIFIED_DISH_IMAGE_GALLERY: Array<{ label: string; src: string }> = [
-  { label: 'Jhol Mo:Mo Bowl', src: '/src/assets/images/nepali_jhol_momo_1797566039666.jpg' },
-  { label: 'Street Chowmein', src: '/src/assets/images/nepali_street_chowmein_1797566040827.jpg' },
-  { label: 'Spicy Cold Laphing', src: '/src/assets/images/tibetan_spicy_laphing_1797566040615.jpg' },
-  { label: 'Wai Wai Sadeko', src: '/src/assets/images/wai_wai_sadeko_1797566042526.jpg' },
-  { label: 'Charcoal Sekuwa', src: '/src/assets/images/nepali_charcoal_sekuwa_1797566042222.jpg' },
-  { label: 'Royal Thakali Thali', src: '/src/assets/images/royal_thakali_khana_1797566044961.jpg' },
-  { label: 'Wood-Fired Pizza', src: '/src/assets/images/dish_woodfired_pizza_1797395932194.jpg' },
-  { label: 'Burrata Sourdough', src: '/src/assets/images/dish_burrata_starter_1797395929074.jpg' },
-  { label: 'Saffron Risotto', src: '/src/assets/images/dish_saffron_risotto_1797395929360.jpg' },
-  { label: 'Rosemary Lamb Chops', src: '/src/assets/images/dish_herb_lamb_1797395931306.jpg' },
-  { label: 'Hearth Flatbread', src: '/src/assets/images/hero_hearth_feast_1797395929485.jpg' },
-  { label: 'Espresso Tiramisu', src: '/src/assets/images/dish_espresso_tiramisu_1797395931615.jpg' },
+  { label: 'Jhol Mo:Mo Bowl', src: './src/assets/images/nepali_jhol_momo_1797566039666.jpg' },
+  { label: 'Street Chowmein', src: './src/assets/images/nepali_street_chowmein_1797566040827.jpg' },
+  { label: 'Spicy Cold Laphing', src: './src/assets/images/tibetan_spicy_laphing_1797566040615.jpg' },
+  { label: 'Wai Wai Sadeko', src: './src/assets/images/wai_wai_sadeko_1797566042526.jpg' },
+  { label: 'Charcoal Sekuwa', src: './src/assets/images/nepali_charcoal_sekuwa_1797566042222.jpg' },
+  { label: 'Royal Thakali Thali', src: './src/assets/images/royal_thakali_khana_1797566044961.jpg' },
+  { label: 'Wood-Fired Pizza', src: './src/assets/images/dish_woodfired_pizza_1797395932194.jpg' },
+  { label: 'Burrata Sourdough', src: './src/assets/images/dish_burrata_starter_1797395929074.jpg' },
+  { label: 'Saffron Risotto', src: './src/assets/images/dish_saffron_risotto_1797395929360.jpg' },
+  { label: 'Rosemary Lamb Chops', src: './src/assets/images/dish_herb_lamb_1797395931306.jpg' },
+  { label: 'Hearth Flatbread', src: './src/assets/images/hero_hearth_feast_1797395929485.jpg' },
+  { label: 'Espresso Tiramisu', src: './src/assets/images/dish_espresso_tiramisu_1797395931615.jpg' },
 ];
 
 function getSeedDateKey(offsetDays: number): string {
@@ -206,7 +206,9 @@ export const SEED_PENDING_CATERING: CateringInquiryRecord[] = [
 export function sanitizeImageUrl(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
-  if (trimmed.startsWith('/src/assets/')) return trimmed;
+  if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('./src/assets/')) {
+    return trimmed.includes('..') ? '' : trimmed;
+  }
   if (trimmed.startsWith('/')) {
     // Reject protocol-relative URLs like //evil.com
     if (trimmed.startsWith('//')) return '';

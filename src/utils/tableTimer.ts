@@ -112,7 +112,7 @@ export const COMPLIMENTARY_PIZZA_OPTIONS: ComplimentaryPizzaOption[] = [
     name: 'Calabrian Chili & Hot Honey Pizza',
     subtitle: 'Wood-fired 72-hr sourdough, San Marzano tomato, fior di latte & wildflower hot honey',
     worthNpr: 1850,
-    image: '/src/assets/images/dish_woodfired_pizza_1797395932194.jpg',
+    image: './src/assets/images/dish_woodfired_pizza_1797395932194.jpg',
     tag: 'Signature Wood-Fired',
   },
   {
@@ -120,7 +120,7 @@ export const COMPLIMENTARY_PIZZA_OPTIONS: ComplimentaryPizzaOption[] = [
     name: 'Wood-Roasted Garlic & Margherita Flatbread Pizza',
     subtitle: 'Blistered hearth crust, heirloom tomatoes, fresh basil, saffron oil & melted mozzarella',
     worthNpr: 1650,
-    image: '/src/assets/images/hero_hearth_feast_1797395929485.jpg',
+    image: './src/assets/images/hero_hearth_feast_1797395929485.jpg',
     tag: 'Vegetarian Classic',
   },
 ];

@@ -127,7 +127,7 @@ const VALID_CATERING_STATUSES = new Set([
   'completed',
 ]);
 
-const ALLOWED_IMAGE_PREFIXES = ['/src/assets/', '/assets/'];
+const ALLOWED_IMAGE_PREFIXES = ['/src/assets/', './src/assets/', '/assets/', './assets/'];
 
 function sanitizeImageUrl(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;

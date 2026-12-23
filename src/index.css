@@ -1,0 +1,562 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-ivory: #FAF8F5;
+  --color-espresso: #1C1917;
+  --color-saffron: #EA580C;
+  --color-saffron-hover: #C2410C;
+  --color-herb: #15803D;
+  --color-slate-ink: #1E293B;
+  --color-warm-gray: #64748B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #1E293B;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #12100E;
+    color: #FAF8F5;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatDelayed {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes toastSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 6.2s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+.animate-toast-in {
+  animation: toastSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(130%);
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Rotating Orange Border Light Effect on Hover */
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes orangeOrbitRotate {
+  0% {
+    --orbit-angle: 0deg;
+  }
+  100% {
+    --orbit-angle: 360deg;
+  }
+}
+
+.orange-orbit-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.orange-orbit-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--orbit-angle),
+    transparent 0deg,
+    transparent 175deg,
+    rgba(234, 88, 12, 0.28) 225deg,
+    #EA580C 280deg,
+    #FDBA74 318deg,
+    #FB923C 340deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 240ms ease;
+}
+
+.orange-orbit-card:hover::before,
+.orange-orbit-card:focus-within::before {
+  opacity: 1;
+  animation: orangeOrbitRotate 2.4s linear infinite;
+}
+
+.orange-orbit-card:hover {
+  box-shadow:
+    0 16px 34px -14px rgba(234, 88, 12, 0.3),
+    0 0 18px -4px rgba(251, 146, 60, 0.24);
+}
+
+/* Mikasa Companion & Small Cart Catch Animations */
+@keyframes mikasaIdleBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes mikasaScarfFlutter {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(-6deg) scaleX(1.04);
+  }
+}
+
+@keyframes mikasaBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes mikasaGrabLunge {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  60% {
+    transform: translate3d(-5px, -6px, 0) scale(1.06) rotate(-7deg);
+  }
+  100% {
+    transform: translate3d(-3px, -3px, 0) scale(1.04) rotate(-5deg);
+  }
+}
+
+@keyframes mikasaThrowWhip {
+  0% {
+    transform: translate3d(-4px, -4px, 0) scale(1.05) rotate(-10deg);
+  }
+  42% {
+    transform: translate3d(6px, -8px, 0) scale(1.08) rotate(11deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mikasaCelebrateHop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(0, -11px, 0) scale(1.07, 0.96) rotate(-4deg);
+  }
+  42% {
+    transform: translate3d(0, 0, 0) scale(0.97, 1.03) rotate(2deg);
+  }
+  65% {
+    transform: translate3d(0, -8px, 0) scale(1.06, 0.97) rotate(4deg);
+  }
+  85% {
+    transform: translate3d(0, 0, 0) scale(0.99, 1.01) rotate(-1deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mikasaHappyFloatA {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.45) rotate(-10deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(-4px, -6px, 0) scale(1.12) rotate(6deg);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate3d(-8px, -18px, 0) scale(1) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-10px, -26px, 0) scale(0.8) rotate(8deg);
+  }
+}
+
+@keyframes mikasaHappyFloatB {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.4) rotate(12deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(5px, -8px, 0) scale(1.15) rotate(-8deg);
+  }
+  78% {
+    opacity: 0.92;
+    transform: translate3d(9px, -22px, 0) scale(0.98) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -30px, 0) scale(0.75) rotate(-6deg);
+  }
+}
+
+@keyframes miniCartCatchBounce {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  28% {
+    transform: scale3d(1.18, 0.86, 1) rotate(-3deg);
+  }
+  58% {
+    transform: scale3d(0.94, 1.09, 1) rotate(2deg);
+  }
+  82% {
+    transform: scale3d(1.04, 0.98, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes cartPlusPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.95);
+  }
+}
+
+.mikasa-pose-idle {
+  animation: mikasaIdleBob 3.4s ease-in-out infinite;
+}
+
+.mikasa-pose-drag {
+  transform: translate3d(0, -6px, 0) rotate(-6deg) scale(1.04);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mikasa-pose-grab {
+  animation: mikasaGrabLunge 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mikasa-pose-throw {
+  animation: mikasaThrowWhip 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mikasa-pose-celebrate {
+  animation: mikasaCelebrateHop 880ms cubic-bezier(0.16, 1, 0.3, 1) 2;
+}
+
+.mikasa-happy-float-a {
+  animation: mikasaHappyFloatA 1.45s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mikasa-happy-float-b {
+  animation: mikasaHappyFloatB 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s infinite;
+}
+
+.mikasa-scarf-tail {
+  animation: mikasaScarfFlutter 2.8s ease-in-out infinite;
+}
+
+.mikasa-eye-blink {
+  animation: mikasaBlink 4.6s ease-in-out infinite;
+}
+
+.mikasa-swoosh-flash {
+  animation: toastSlideUp 220ms ease-out forwards;
+}
+
+.mini-cart-bounce {
+  animation: miniCartCatchBounce 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-plus-pop {
+  animation: cartPlusPop 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Festive Winter Snowfall, Fairy Lights, Santa Sleigh & Gift Drop Animations */
+@keyframes winterBulbTwinkle {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes reindeerGallopFront {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes reindeerGallopBack {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes santaWave {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes santaHatBob {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes rudolphGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes santaGiftIdleBob {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  78% {
+    transform: translate3d(0, -6px, 0) rotate(-4deg);
+  }
+  84% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  90% {
+    transform: translate3d(0, -3px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes santaSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-dx, 24px), var(--spark-dy, -24px), 0) scale(0.2);
+  }
+}
+
+.winter-bulb-twinkle {
+  animation: winterBulbTwinkle 3.2s ease-in-out infinite;
+}
+
+.reindeer-leg-front {
+  animation: reindeerGallopFront 360ms ease-in-out infinite;
+}
+
+.reindeer-leg-back {
+  animation: reindeerGallopBack 360ms ease-in-out infinite;
+}
+
+.reindeer-leg-front-alt {
+  animation: reindeerGallopFront 360ms ease-in-out 140ms infinite;
+}
+
+.reindeer-leg-back-alt {
+  animation: reindeerGallopBack 360ms ease-in-out 140ms infinite;
+}
+
+.santa-wave-arm {
+  animation: santaWave 580ms ease-in-out infinite;
+}
+
+.santa-hat-bob {
+  animation: santaHatBob 900ms ease-in-out infinite;
+}
+
+.rudolph-nose-glow {
+  transform-origin: 59.5px 17.2px;
+  animation: rudolphGlowPulse 1.1s ease-in-out infinite;
+}
+
+.santa-gift-idle {
+  animation: santaGiftIdleBob 3.6s ease-in-out infinite;
+}
+
+.santa-spark-particle {
+  position: absolute;
+  border-radius: 9999px;
+  animation: santaSparkBurst 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-toast-in,
+  .mikasa-pose-idle,
+  .mikasa-pose-grab,
+  .mikasa-pose-throw,
+  .mikasa-pose-celebrate,
+  .mikasa-happy-float-a,
+  .mikasa-happy-float-b,
+  .mikasa-scarf-tail,
+  .mikasa-eye-blink,
+  .mini-cart-bounce,
+  .cart-plus-pop,
+  .winter-bulb-twinkle,
+  .reindeer-leg-front,
+  .reindeer-leg-back,
+  .reindeer-leg-front-alt,
+  .reindeer-leg-back-alt,
+  .santa-wave-arm,
+  .santa-hat-bob,
+  .rudolph-nose-glow,
+  .santa-gift-idle,
+  .santa-spark-particle {
+    animation: none;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn-shine::after {
+    display: none;
+  }
+
+  .orange-orbit-card:hover::before,
+  .orange-orbit-card:focus-within::before {
+    animation: none;
+  }
+}

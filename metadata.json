@@ -1,0 +1,6 @@
+{
+  "name": "Saffron & Hearth",
+  "description": "Wood-fired dining, 30-minute doorstep delivery, and instant table reservations from our open hearth kitchen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
